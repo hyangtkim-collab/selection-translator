@@ -1,0 +1,36 @@
+name: Windows 실행 파일 만들기
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 구성 요소 설치
+        run: python -m pip install -r requirements.txt pyinstaller
+
+      - name: exe 만들기
+        run: pyinstaller --noconsole --onefile --name DragTranslator translator_app.py
+
+      - name: 릴리스에 올리기
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest dist/DragTranslator.exe \
+            --title "드래그 번역기 (Windows)" \
+            --notes "DragTranslator.exe 를 내려받아 더블클릭하면 바로 실행됩니다. Python 설치가 필요 없습니다." \
+            --target "${{ github.sha }}"

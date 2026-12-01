@@ -4,7 +4,12 @@
 
 ## 실행 방법
 
-### Windows
+### Windows (가장 쉬운 방법: Python 설치 불필요)
+1. 저장소 오른쪽의 **Releases → 드래그 번역기 (Windows)** 를 엽니다.
+2. **DragTranslator.exe** 를 내려받아 더블클릭합니다.
+   - "Windows의 PC 보호" 창이 뜨면 **추가 정보 → 실행** 을 누릅니다.
+
+### Windows (Python으로 직접 실행)
 1. [Python 3.10 이상](https://www.python.org/downloads/)을 설치합니다. (설치 시 **"Add Python to PATH"** 를 체크합니다.)
 2. 이 폴더의 `run_windows.bat` 을 더블클릭합니다.
 3. 단독 실행 파일(.exe)이 필요하면 `build_exe_windows.bat` 을 실행합니다. `dist\DragTranslator.exe` 가 만들어집니다.
